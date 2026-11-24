@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free PayPal & Stripe Fee Calculator (2026) — Reverse & Standard | Mobiapp Systems</title>
+  <meta name="description" content="Calculate exact PayPal, Stripe, and Razorpay transaction fees or find out how much to invoice to receive an exact net amount.">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 820px; margin: 0 auto; }
+    .nav { margin-bottom: 20px; font-size: 14px; }
+    .nav a { color: #38bdf8; text-decoration: none; margin-right: 15px; }
+    .header { text-align: center; margin-bottom: 25px; }
+    .header h1 { color: #818cf8; margin-bottom: 8px; }
+    .ad-slot { background: #1e293b; border: 1px dashed #475569; padding: 15px; text-align: center; margin: 20px 0; border-radius: 8px; color: #94a3b8; font-size: 13px; }
+    .card { background: #1e293b; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media(max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 14px; margin-bottom: 5px; color: #cbd5e1; }
+    input, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; box-sizing: border-box; }
+    .results { margin-top: 25px; padding: 20px; background: #0f172a; border-radius: 8px; border-left: 4px solid #818cf8; }
+    .res-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1e293b; }
+    .res-row:last-child { border-bottom: none; font-weight: bold; font-size: 18px; color: #38bdf8; }
+    .tools-links { margin-top: 25px; background: #1e293b; padding: 20px; border-radius: 10px; }
+    .tools-links h3 { margin-top: 0; color: #38bdf8; }
+    .tools-links a { display: inline-block; background: #0f172a; color: #e2e8f0; padding: 8px 14px; border-radius: 6px; text-decoration: none; margin: 5px 5px 0 0; font-size: 14px; border: 1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="/">← Home</a>
+      <a href="/shopify-profit-calculator.html">Shopify Calculator</a>
+      <a href="/amazon-fba-calculator.html">Amazon FBA Calculator</a>
+      <a href="/us-freelance-tax-calculator.html">US Tax Calculator</a>
+    </div>
+
+    <div class="header">
+      <h1>PayPal & Stripe Fee Calculator (2026)</h1>
+      <p>Instantly calculate payment processing fees and reverse-calculate exact invoice amounts.</p>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Top Financial High-CPC Banner)</div>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label>Invoice / Transaction Amount ($)</label>
+          <input type="number" id="amount" value="500" oninput="calcFee()">
+        </div>
+        <div>
+          <label>Payment Processor</label>
+          <select id="processor" onchange="calcFee()">
+            <option value="0.029,0.30">Stripe Standard US (2.9% + $0.30)</option>
+            <option value="0.0349,0.49">PayPal Commercial US (3.49% + $0.49)</option>
+            <option value="0.044,0.30">PayPal International (4.4% + $0.30)</option>
+            <option value="0.02,0.00">Razorpay / UPI Domestic (2.0%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="res-row"><span>Processor Fee Deducted:</span><span id="feeDeducted">$14.80</span></div>
+        <div class="res-row"><span>You Receive (Net Amount):</span><span id="netReceived" style="color:#10b981;font-weight:bold;">$485.20</span></div>
+        <div class="res-row"><span>To Receive Exact $<span id="targetAmt">500</span>, Ask Client For:</span><span id="askAmount">$515.24</span></div>
+      </div>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Bottom Result Banner)</div>
+
+    <div class="tools-links">
+      <h3>More Free 2026 E-Commerce & Finance Tools</h3>
+      <a href="/shopify-profit-calculator.html">Shopify Profit Calculator</a>
+      <a href="/amazon-fba-calculator.html">Amazon FBA Calculator</a>
+      <a href="/us-freelance-tax-calculator.html">US Freelance Tax Calculator</a>
+      <a href="/brand-audit.html">AI Brand Visibility Audit</a>
+      <a href="/free-generator/">Free llms.txt Generator</a>
+    </div>
+  </div>
+
+  <script>
+    function calcFee() {
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const parts = document.getElementById('processor').value.split(',');
+      const rate = parseFloat(parts[0]);
+      const fixed = parseFloat(parts[1]);
+
+      const fee = amount > 0 ? (amount * rate) + fixed : 0;
+      const net = amount - fee;
+      const ask = amount > 0 ? (amount + fixed) / (1 - rate) : 0;
+
+      document.getElementById('feeDeducted').innerText = '$' + fee.toFixed(2);
+      document.getElementById('netReceived').innerText = '$' + net.toFixed(2);
+      document.getElementById('targetAmt').innerText = amount;
+      document.getElementById('askAmount').innerText = '$' + ask.toFixed(2);
+    }
+    calcFee();
+  </script>
+</body>
+</html>
