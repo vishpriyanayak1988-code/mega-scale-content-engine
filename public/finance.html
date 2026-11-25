@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free 2026 US Mortgage, Auto Loan, Credit Card & Compound Interest Calculators</title>
+  <meta name="description" content="100% free 2026 US financial calculators: estimate monthly mortgage payments, auto loan APR, credit card payoff timeline, and compound investment growth.">
+  <link rel="canonical" href="https://mobiappsystems.com" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b1120; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 960px; margin: 0 auto; }
+    .nav { margin-bottom: 15px; font-size: 14px; }
+    .nav a { color: #38bdf8; text-decoration: none; margin-right: 15px; }
+    .header { text-align: center; padding: 25px 15px; background: #1e293b; border-radius: 14px; border: 1px solid #334155; margin-bottom: 20px; }
+    .header h1 { color: #38bdf8; margin: 0 0 8px 0; font-size: 26px; }
+    .header p { color: #94a3b8; margin: 0; font-size: 15px; }
+    .ad-slot { background: #1e293b; border: 1px dashed #475569; padding: 16px; text-align: center; margin: 20px 0; border-radius: 8px; color: #94a3b8; font-size: 13px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+    .tab-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .tab-btn.active { background: #10b981; color: #0b1120; border-color: #10b981; }
+    .calc-box { background: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; display: none; }
+    .calc-box.active { display: block; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    @media(max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #cbd5e1; }
+    input { width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #475569; background: #0b1120; color: #fff; font-size: 16px; box-sizing: border-box; }
+    .result-panel { margin-top: 20px; padding: 18px; background: #0b1120; border-radius: 10px; border-left: 4px solid #10b981; }
+    .res-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1e293b; font-size: 15px; }
+    .res-row:last-child { border-bottom: none; font-weight: bold; font-size: 19px; color: #10b981; }
+    footer { text-align: center; margin-top: 25px; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="/">← Home</a>
+      <a href="/tools.html">All Free Tools</a>
+      <a href="/prompts.html">AI Prompts Vault</a>
+      <a href="/compare-engine.html">Compare Platforms</a>
+    </div>
+    <div class="header">
+      <h1>🇺🇸 2026 US Personal Finance & Loan Calculators</h1>
+      <p>Fast, accurate, zero-signup calculators for Mortgage, Auto Loans, Credit Card Payoff & Compound Wealth.</p>
+    </div>
+    <div class="ad-slot">Advertisement Space (High-CPC US Finance Leaderboard Banner)</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('mortgage', this)">🏠 US Mortgage</button>
+      <button class="tab-btn" onclick="showTab('auto', this)">🚗 Auto Loan</button>
+      <button class="tab-btn" onclick="showTab('cc', this)">💳 Credit Card Payoff</button>
+      <button class="tab-btn" onclick="showTab('compound', this)">📈 Compound Interest</button>
+    </div>
+    <div id="mortgage" class="calc-box active">
+      <h2 style="margin-top:0;color:#38bdf8;">2026 US Home Mortgage Payment Calculator</h2>
+      <div class="grid">
+        <div><label>Home Price ($)</label><input type="number" id="mPrice" value="400000" oninput="calcMortgage()"></div>
+        <div><label>Down Payment ($)</label><input type="number" id="mDown" value="80000" oninput="calcMortgage()"></div>
+        <div><label>Interest Rate (% APR)</label><input type="number" id="mRate" value="6.5" step="0.1" oninput="calcMortgage()"></div>
+        <div><label>Loan Term (Years)</label><input type="number" id="mYears" value="30" oninput="calcMortgage()"></div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span>Loan Principal Amount:</span><span id="mLoan">$320,000</span></div>
+        <div class="res-row"><span>Total Interest Paid:</span><span id="mInt">$408,142</span></div>
+        <div class="res-row"><span>Estimated Monthly Payment:</span><span id="mPay">$2,022.62/mo</span></div>
+      </div>
+    </div>
+    <div id="auto" class="calc-box">
+      <h2 style="margin-top:0;color:#38bdf8;">2026 Auto Loan & Car Payment Calculator</h2>
+      <div class="grid">
+        <div><label>Vehicle Price ($)</label><input type="number" id="aPrice" value="35000" oninput="calcAuto()"></div>
+        <div><label>Down Payment / Trade-In ($)</label><input type="number" id="aDown" value="5000" oninput="calcAuto()"></div>
+        <div><label>Interest Rate (% APR)</label><input type="number" id="aRate" value="5.9" step="0.1" oninput="calcAuto()"></div>
+        <div><label>Loan Term (Months)</label><input type="number" id="aMonths" value="60" oninput="calcAuto()"></div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span>Total Amount Financed:</span><span id="aLoan">$30,000</span></div>
+        <div class="res-row"><span>Total Interest Cost:</span><span id="aInt">$4,712</span></div>
+        <div class="res-row"><span>Monthly Car Payment:</span><span id="aPay">$578.54/mo</span></div>
+      </div>
+    </div>
+    <div id="cc" class="calc-box">
+      <h2 style="margin-top:0;color:#38bdf8;">Credit Card Debt Payoff Calculator</h2>
+      <div class="grid">
+        <div><label>Credit Card Balance ($)</label><input type="number" id="cBal" value="8000" oninput="calcCC()"></div>
+        <div><label>Credit Card APR (%)</label><input type="number" id="cApr" value="22.9" step="0.1" oninput="calcCC()"></div>
+        <div><label>Monthly Payment ($)</label><input type="number" id="cPay" value="350" oninput="calcCC()"></div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span>Total Interest Paid:</span><span id="cInt">$2,684</span></div>
+        <div class="res-row"><span>Months Until Debt-Free:</span><span id="cMonths">31 Months</span></div>
+      </div>
+    </div>
+    <div id="compound" class="calc-box">
+      <h2 style="margin-top:0;color:#38bdf8;">2026 Compound Interest & Retirement Calculator</h2>
+      <div class="grid">
+        <div><label>Initial Investment ($)</label><input type="number" id="iStart" value="10000" oninput="calcComp()"></div>
+        <div><label>Monthly Contribution ($)</label><input type="number" id="iMonth" value="500" oninput="calcComp()"></div>
+        <div><label>Annual Return Rate (%)</label><input type="number" id="iRate" value="8.0" step="0.1" oninput="calcComp()"></div>
+        <div><label>Years to Grow</label><input type="number" id="iYears" value="20" oninput="calcComp()"></div>
+      </div>
+      <div class="result-panel">
+        <div class="res-row"><span>Total Principal Invested:</span><span id="iPrin">$130,000</span></div>
+        <div class="res-row"><span>Total Compound Gains:</span><span id="iGain">$211,482</span></div>
+        <div class="res-row"><span>Future Portfolio Value:</span><span id="iTotal">$341,482</span></div>
+      </div>
+    </div>
+    <div class="ad-slot">Advertisement Space (Bottom High-CPC Insurance & Banking Banner)</div>
+    <footer><p>© 2026 Mobiapp Systems • <a href="/" style="color:#38bdf8;">Back to Main Hub</a></p></footer>
+  </div>
+  <script>
+    function showTab(id, btn) { document.querySelectorAll('.calc-box').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.getElementById(id).classList.add('active'); btn.classList.add('active'); }
+    function calcMortgage() { const p = (parseFloat(document.getElementById('mPrice').value)||0)-(parseFloat(document.getElementById('mDown').value)||0); const r = ((parseFloat(document.getElementById('mRate').value)||0)/100)/12; const n = (parseFloat(document.getElementById('mYears').value)||30)*12; const pay = r>0?(p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):(p/n); document.getElementById('mLoan').innerText='$'+Math.max(0,p).toLocaleString(); document.getElementById('mInt').innerText='$'+Math.max(0,Math.round((pay*n)-p)).toLocaleString(); document.getElementById('mPay').innerText='$'+Math.max(0,pay).toFixed(2)+'/mo'; }
+    function calcAuto() { const p = (parseFloat(document.getElementById('aPrice').value)||0)-(parseFloat(document.getElementById('aDown').value)||0); const r = ((parseFloat(document.getElementById('aRate').value)||0)/100)/12; const n = parseFloat(document.getElementById('aMonths').value)||60; const pay = r>0?(p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):(p/n); document.getElementById('aLoan').innerText='$'+Math.max(0,p).toLocaleString(); document.getElementById('aInt').innerText='$'+Math.max(0,Math.round((pay*n)-p)).toLocaleString(); document.getElementById('aPay').innerText='$'+Math.max(0,pay).toFixed(2)+'/mo'; }
+    function calcCC() { let bal = parseFloat(document.getElementById('cBal').value)||0; const r = ((parseFloat(document.getElementById('cApr').value)||0)/100)/12; const pay = parseFloat(document.getElementById('cPay').value)||0; if(pay<=bal*r){document.getElementById('cInt').innerText='Payment too low';document.getElementById('cMonths').innerText='Never';return;} let m=0,ti=0; while(bal>0&&m<600){let i=bal*r;ti+=i;bal=bal+i-pay;m++;} document.getElementById('cInt').innerText='$'+Math.round(ti).toLocaleString(); document.getElementById('cMonths').innerText=m+' Months'; }
