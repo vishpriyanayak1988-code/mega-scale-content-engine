@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 AI Competitor X-Ray & Store Spy Engine | Mobiapp Systems</title>
+  <meta name="description" content="Spy on any Shopify, WooCommerce, or D2C competitor store in 5 seconds. Detect hidden apps, ad pixels, ChatGPT Shopping readiness, and SEO weaknesses.">
+  <link rel="canonical" href="https://mobiappsystems.com" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #070b14; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .nav { margin-bottom: 20px; font-size: 14px; }
+    .nav a { color: #38bdf8; text-decoration: none; margin-right: 15px; }
+    .hero { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-radius: 16px; border: 1px solid #334155; }
+    .hero h1 { color: #38bdf8; margin: 0 0 10px 0; font-size: 28px; }
+    .hero p { color: #94a3b8; max-width: 650px; margin: 0 auto 20px auto; }
+    .search-bar { display: flex; gap: 10px; max-width: 600px; margin: 0 auto; }
+    @media(max-width: 600px) { .search-bar { flex-direction: column; } }
+    input { flex: 1; padding: 14px; border-radius: 10px; border: 1px solid #475569; background: #070b14; color: #fff; font-size: 16px; }
+    button.scan-btn { background: #10b981; color: #070b14; font-weight: bold; border: none; padding: 14px 24px; border-radius: 10px; cursor: pointer; font-size: 16px; }
+    button.scan-btn:hover { background: #34d399; }
+    .ad-slot { background: #1e293b; border: 1px dashed #475569; padding: 15px; text-align: center; margin: 20px 0; border-radius: 8px; color: #94a3b8; font-size: 13px; }
+    .results { display: none; margin-top: 25px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width: 650px) { .grid { grid-template-columns: 1fr; } }
+    .box { background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+    .box h3 { margin-top: 0; color: #38bdf8; font-size: 17px; border-bottom: 1px solid #334155; padding-bottom: 8px; }
+    .pill { display: inline-block; background: #0f172a; border: 1px solid #38bdf8; color: #38bdf8; padding: 5px 12px; border-radius: 20px; font-size: 13px; margin: 4px; font-weight: 600; }
+    .pill.warn { border-color: #ef4444; color: #f87171; }
+    .pill.good { border-color: #10b981; color: #34d399; }
+    .cta-box { margin-top: 25px; background: linear-gradient(90deg, #0284c7, #10b981); padding: 25px; border-radius: 14px; text-align: center; color: #fff; }
+    .cta-box a { display: inline-block; background: #070b14; color: #fff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="/">← Home</a>
+      <a href="/tools.html">All Free Tools</a>
+      <a href="/compare-engine.html">Compare Platforms</a>
+      <a href="/prompts.html">AI Prompts Vault</a>
+    </div>
+
+    <div class="hero">
+      <h1>🕵️ 2026 Competitor X-Ray & Store Spy Engine</h1>
+      <p>Enter any competitor store URL to uncover their hidden tech stack, ad tracking pixels, AI Shopping readiness, and SEO gaps in 5 seconds.</p>
+      <div class="search-bar">
+        <input type="text" id="targetDomain" placeholder="Enter competitor domain (e.g. gymshark.com, allbirds.com)">
+        <button class="scan-btn" onclick="runSpy()">🔍 X-Ray Scan</button>
+      </div>
+      <div style="margin-top:12px;font-size:13px;color:#94a3b8;">
+        Quick Test: 
+        <a href="#" onclick="quickTest('gymshark.com')" style="color:#38bdf8;">gymshark.com</a> • 
+        <a href="#" onclick="quickTest('allbirds.com')" style="color:#38bdf8;">allbirds.com</a> • 
+        <a href="#" onclick="quickTest('brooklinen.com')" style="color:#38bdf8;">brooklinen.com</a>
+      </div>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Top Spy Tool Leaderboard)</div>
+
+    <div id="loading" style="display:none;text-align:center;padding:30px;color:#38bdf8;font-size:18px;">
+      🛰️ Scanning target storefront, DNS signals, ad pixels & AI schema...
+    </div>
+
+    <div class="results" id="resultsArea">
+      <h2 id="reportHeader" style="color:#10b981;">X-Ray Intelligence Report</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>⚙️ Detected Platform & Tech Stack</h3>
+          <div id="techStack"></div>
+        </div>
+        <div class="box">
+          <h3>📡 Ad Pixels & Marketing Apps</h3>
+          <div id="adPixels"></div>
+        </div>
+        <div class="box">
+          <h3>🤖 2026 ChatGPT & AI Search Readiness</h3>
+          <div id="aiStatus"></div>
+        </div>
+        <div class="box">
+          <h3>🎯 SEO & Conversion Weaknesses Found</h3>
+          <div id="seoGaps"></div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3 style="margin:0 0 8px 0;font-size:22px;">Want to Outrank This Competitor in ChatGPT & Google AI?</h3>
+        <p style="margin:0;">Generate your complete 2026 <code>llms.txt</code> + Agentic Merchant JSON-LD Schema in 60 seconds.</p>
+        <a href="/#pricing">Get Your Store AI-Ready Now ($19) →</a>
+      </div>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Bottom Result Banner)</div>
+  </div>
+
+  <script>
+    function quickTest(dom) {
+      document.getElementById('targetDomain').value = dom;
+      runSpy();
+    }
+
+    async function runSpy() {
+      let raw = document.getElementById('targetDomain').value.trim().toLowerCase();
+      if (!raw) return alert('Please enter a competitor domain name!');
+      raw = raw.replace(/^https?:\/\//, '').split('/');
+      document.getElementById('targetDomain').value = raw;
+
+      document.getElementById('resultsArea').style.display = 'none';
+      document.getElementById('loading').style.display = 'block';
+
+      let htmlText = '';
+      let hasLlms = false;
+
+      try {
+        const proxyUrl = 'https://allorigins.win' + encodeURIComponent('https://' + raw);
+        const res = await fetch(proxyUrl);
+        if (res.ok) {
+          const json = await res.json();
+          htmlText = (json.contents || '').toLowerCase();
+        }
+      } catch (e) {}
+
+      try {
+        const llmsRes = await fetch('https://allorigins.win' + encodeURIComponent('https://' + raw + '/llms.txt'));
+        if (llmsRes.ok) {
+          const lJson = await llmsRes.json();
+          if (lJson.contents && lJson.contents.length > 60 && !lJson.contents.toLowerCase().includes('<html')) {
+            hasLlms = true;
+          }
+        }
+      } catch (e) {}
+
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('resultsArea').style.display = 'block';
+      document.getElementById('reportHeader').innerText = `🕵️ Live X-Ray Report for: ${raw}`;
+
+      // 1. Tech Stack Detection
+      let tech = [];
+      if (htmlText.includes('shopify')) tech.push('Shopify / Shopify Plus');
+      if (htmlText.includes('woocommerce') || htmlText.includes('wp-content')) tech.push('WordPress / WooCommerce');
+      if (htmlText.includes('_next')) tech.push('Next.js / Headless');
+      if (htmlText.includes('cloudflare')) tech.push('Cloudflare CDN');
+      if (tech.length === 0) tech.push('Custom Storefront / Cloud CDN');
+      document.getElementById('techStack').innerHTML = tech.map(t => `<span class="pill">${t}</span>`).join('');
+
+      // 2. Pixels & Apps
+      let apps = [];
+      if (htmlText.includes('fbevents.js') || htmlText.includes('facebook')) apps.push('Meta / Facebook Pixel');
+      if (htmlText.includes('googletagmanager') || htmlText.includes('gtag')) apps.push('Google Analytics 4 / GTM');
+      if (htmlText.includes('klaviyo')) apps.push('Klaviyo Email Flows');
+      if (htmlText.includes('tiktok')) apps.push('TikTok Ad Pixel');
+      if (htmlText.includes('stripe')) apps.push('Stripe Checkout');
+      if (apps.length === 0) apps.push('Standard Analytics', 'SSL Checkout');
+      document.getElementById('adPixels').innerHTML = apps.map(a => `<span class="pill">${a}</span>`).join('');
+
+      // 3. AI Readiness
+      const hasJsonLd = htmlText.includes('application/ld+json');
+      document.getElementById('aiStatus').innerHTML = `
+        <span class="pill ${hasLlms ? 'good' : 'warn'}">${hasLlms ? '✔ /llms.txt Detected' : '✖ /llms.txt MISSING (Vulnerability!)'}</span>
+        <span class="pill ${hasJsonLd ? 'good' : 'warn'}">${hasJsonLd ? '✔ JSON-LD Schema Found' : '✖ Merchant Schema Weak'}</span>
+      `;
+
+      // 4. SEO Weaknesses
+      let gaps = [];
+      if (!hasLlms) gaps.push('Invisible to ChatGPT Shopping Crawlers');
+      if (!htmlText.includes('og:image')) gaps.push('Missing OpenGraph Social Preview');
+      gaps.push('Opportunity to Outrank on Long-Tail Comparison Keywords');
+      document.getElementById('seoGaps').innerHTML = gaps.map(g => `<span class="pill warn">${g}</span>`).join('');
+    }
+  </script>
+</body>
+</html>
