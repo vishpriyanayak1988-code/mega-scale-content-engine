@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 Live Platform & Fee Comparison Engine | Stripe vs PayPal vs Shopify</title>
+  <meta name="description" content="Compare real-time transaction fees, net profit, and hidden costs between Stripe, PayPal, Razorpay, Shopify Payments, and WooCommerce in 2026.">
+  <link rel="canonical" href="https://mobiappsystems.com" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .container { max-width: 920px; margin: 0 auto; }
+    .nav { margin-bottom: 20px; font-size: 14px; }
+    .nav a { color: #38bdf8; text-decoration: none; margin-right: 15px; }
+    .header { text-align: center; margin-bottom: 25px; }
+    .header h1 { color: #38bdf8; margin-bottom: 8px; }
+    .ad-slot { background: #1e293b; border: 1px dashed #475569; padding: 15px; text-align: center; margin: 20px 0; border-radius: 8px; color: #94a3b8; font-size: 13px; }
+    .card { background: #1e293b; padding: 25px; border-radius: 12px; border: 1px solid #334155; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+    @media(max-width: 650px) { .controls { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #94a3b8; }
+    input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; font-size: 15px; box-sizing: border-box; }
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media(max-width: 650px) { .vs-grid { grid-template-columns: 1fr; } }
+    .box { background: #0f172a; padding: 20px; border-radius: 10px; border: 2px solid #334155; }
+    .winner { border-color: #10b981; }
+    .badge { display: inline-block; background: #10b981; color: #0f172a; font-weight: bold; font-size: 12px; padding: 3px 10px; border-radius: 20px; margin-bottom: 10px; }
+    .stat { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1e293b; font-size: 15px; }
+    .stat:last-child { border-bottom: none; font-weight: bold; font-size: 18px; color: #38bdf8; }
+    .presets { margin-top: 25px; }
+    .presets button { background: #334155; color: #f8fafc; border: none; padding: 8px 14px; border-radius: 6px; margin: 4px; cursor: pointer; font-size: 13px; }
+    .presets button:hover { background: #0284c7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="nav">
+      <a href="/">← Home</a>
+      <a href="/tools.html">All Free Tools</a>
+      <a href="/shopify-profit-calculator.html">Shopify Calculator</a>
+      <a href="/amazon-fba-calculator.html">Amazon FBA</a>
+    </div>
+
+    <div class="header">
+      <h1 id="pageTitle">2026 Live Fee & Platform Comparison Engine</h1>
+      <p>Enter your monthly sales volume to compare real fees, annual savings, and net profit side-by-side.</p>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Top High-CPC Comparison Banner)</div>
+
+    <div class="card">
+      <div class="controls">
+        <div>
+          <label>Monthly Sales Volume ($)</label>
+          <input type="number" id="volume" value="10000" oninput="runCompare()">
+        </div>
+        <div>
+          <label>Platform A</label>
+          <select id="platA" onchange="runCompare()">
+            <option value="stripe">Stripe Standard (2.9% + 30¢)</option>
+            <option value="paypal">PayPal Commercial (3.49% + 49¢)</option>
+            <option value="shopify">Shopify Basic (2.9% + 30¢)</option>
+            <option value="razorpay">Razorpay Intl (3.0% + $0)</option>
+            <option value="square">Square Online (2.9% + 30¢)</option>
+          </select>
+        </div>
+        <div>
+          <label>Platform B</label>
+          <select id="platB" onchange="runCompare()">
+            <option value="paypal" selected>PayPal Commercial (3.49% + 49¢)</option>
+            <option value="stripe">Stripe Standard (2.9% + 30¢)</option>
+            <option value="shopify">Shopify Basic (2.9% + 30¢)</option>
+            <option value="razorpay">Razorpay Intl (3.0% + $0)</option>
+            <option value="square">Square Online (2.9% + 30¢)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="vs-grid">
+        <div class="box" id="boxA">
+          <div id="winA"></div>
+          <h2 id="nameA" style="margin-top:0;">Stripe Standard</h2>
+          <div class="stat"><span>Rate Structure:</span><span id="rateA">2.9% + $0.30</span></div>
+          <div class="stat"><span>Monthly Fees (est. 200 orders):</span><span id="feeA">$350.00</span></div>
+          <div class="stat"><span>Annual Fee Cost:</span><span id="yearA">$4,200.00</span></div>
+          <div class="stat"><span>Net Monthly Keep:</span><span id="netA">$9,650.00</span></div>
+        </div>
+
+        <div class="box" id="boxB">
+          <div id="winB"></div>
+          <h2 id="nameB" style="margin-top:0;">PayPal Commercial</h2>
+          <div class="stat"><span>Rate Structure:</span><span id="rateB">3.49% + $0.49</span></div>
+          <div class="stat"><span>Monthly Fees (est. 200 orders):</span><span id="feeB">$447.00</span></div>
+          <div class="stat"><span>Annual Fee Cost:</span><span id="yearB">$5,364.00</span></div>
+          <div class="stat"><span>Net Monthly Keep:</span><span id="netB">$9,553.00</span></div>
+        </div>
+      </div>
+
+      <div id="summary" style="margin-top:20px;padding:15px;background:#0f172a;border-radius:8px;text-align:center;font-weight:bold;color:#10b981;">
+        Winner: Stripe saves you $1,164.00 per year!
+      </div>
+
+      <div class="presets">
+        <p style="font-size:13px;color:#94a3b8;margin-bottom:8px;">Popular 2026 Comparisons (Click to Load):</p>
+        <button onclick="setPair('stripe','paypal')">Stripe vs PayPal</button>
+        <button onclick="setPair('shopify','paypal')">Shopify vs PayPal</button>
+        <button onclick="setPair('stripe','razorpay')">Stripe vs Razorpay</button>
+        <button onclick="setPair('square','paypal')">Square vs PayPal</button>
+      </div>
+    </div>
+
+    <div class="ad-slot">Advertisement Space (Bottom Result Banner)</div>
+  </div>
+
+  <script>
+    const data = {
+      stripe: { name: "Stripe Standard", pct: 0.029, fix: 0.30, label: "2.9% + $0.30" },
+      paypal: { name: "PayPal Commercial", pct: 0.0349, fix: 0.49, label: "3.49% + $0.49" },
+      shopify: { name: "Shopify Payments", pct: 0.029, fix: 0.30, label: "2.9% + $0.30" },
+      razorpay: { name: "Razorpay International", pct: 0.030, fix: 0.00, label: "3.0% + $0.00" },
+      square: { name: "Square Online", pct: 0.029, fix: 0.30, label: "2.9% + $0.30" }
+    };
+
+    function setPair(a, b) {
+      document.getElementById('platA').value = a;
+      document.getElementById('platB').value = b;
+      runCompare();
+    }
+
+    function runCompare() {
+      const vol = parseFloat(document.getElementById('volume').value) || 0;
+      const orders = Math.max(1, Math.round(vol / 50));
+      const aKey = document.getElementById('platA').value;
+      const bKey = document.getElementById('platB').value;
+      const a = data[aKey];
+      const b = data[bKey];
+
+      const feeA = vol > 0 ? (vol * a.pct) + (orders * a.fix) : 0;
+      const feeB = vol > 0 ? (vol * b.pct) + (orders * b.fix) : 0;
+
+      document.getElementById('nameA').innerText = a.name;
+      document.getElementById('rateA').innerText = a.label;
+      document.getElementById('feeA').innerText = '$' + feeA.toFixed(2);
+      document.getElementById('yearA').innerText = '$' + (feeA * 12).toFixed(2);
+      document.getElementById('netA').innerText = '$' + (vol - feeA).toFixed(2);
+
+      document.getElementById('nameB').innerText = b.name;
+      document.getElementById('rateB').innerText = b.label;
+      document.getElementById('feeB').innerText = '$' + feeB.toFixed(2);
+      document.getElementById('yearB').innerText = '$' + (feeB * 12).toFixed(2);
+      document.getElementById('netB').innerText = '$' + (vol - feeB).toFixed(2);
+
+      document.getElementById('pageTitle').innerText = `${a.name} vs ${b.name} — 2026 Fee Comparison`;
+
+      const diffYear = Math.abs((feeA - feeB) * 12);
+      document.getElementById('boxA').classList.remove('winner');
+      document.getElementById('boxB').classList.remove('winner');
+      document.getElementById('winA').innerHTML = '';
+      document.getElementById('winB').innerHTML = '';
+
+      if (feeA < feeB) {
+        document.getElementById('boxA').classList.add('winner');
+        document.getElementById('winA').innerHTML = '<span class="badge">✔ CHEAPER OPTION</span>';
+        document.getElementById('summary').innerText = `Winner: ${a.name} saves you $${diffYear.toFixed(2)} per year!`;
+      } else if (feeB < feeA) {
+        document.getElementById('boxB').classList.add('winner');
+        document.getElementById('winB').innerHTML = '<span class="badge">✔ CHEAPER OPTION</span>';
+        document.getElementById('summary').innerText = `Winner: ${b.name} saves you $${diffYear.toFixed(2)} per year!`;
+      } else {
+        document.getElementById('summary').innerText = `Tie: Both platforms cost the exact same for your volume!`;
+      }
+    }
+    runCompare();
+  </script>
+</body>
+</html>
