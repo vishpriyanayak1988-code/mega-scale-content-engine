@@ -20,3 +20,4 @@ User-agent: Google-Extended
 Allow: /
 
 Sitemap: https://mobiappsystems.com
+Sitemap: https://mobiappsystems.com/sitemap.txt
