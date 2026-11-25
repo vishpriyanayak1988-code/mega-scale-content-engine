@@ -1,0 +1,31 @@
+name: Autonomous AI Lead-Hunting Robot
+
+on:
+  schedule:
+    - cron: '0 13 * * *' # Runs automatically every day at 6:30 PM IST (US Morning)
+  workflow_dispatch: # Allows manual 1-click run anytime
+
+jobs:
+  hunt-leads:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Lead-Hunting Agent
+        run: node scripts/lead-hunter.js
+
+      - name: Save Fresh Leads to Repository
+        run: |
+          git config --local user.email "bot@mobiappsystems.com"
+          git config --local user.name "Mobiapp Lead Hunter Bot"
+          git add leads/daily-leads.csv public/datasets/latest-audited-stores.json
+          git commit -m "🤖 Auto-update fresh daily e-commerce leads" || exit 0
+          git push
