@@ -40,7 +40,9 @@ async function scanStore(domain) {
       const prods = pJson.products || [];
       productCount = prods.length;
       if (prods.length > 0) {
-        const prices = prods.map(p => parseFloat(p.variants?.[0]?.price || 0)).filter(n => n > 0);
+        const prices = prods
+          .map(p => parseFloat((p.variants && p.variants[0] && p.variants[0].price) || 0))
+          .filter(n => n > 0);
         if (prices.length > 0) {
           avgPrice = Number((prices.reduce((a, b) => a + b, 0) / prices.length).toFixed(2));
         }
@@ -82,7 +84,9 @@ async function runHarvester() {
   fs.writeFileSync(jsonPath, JSON.stringify(updated, null, 2));
 
   const headers = 'date,domain,llms_txt_active,json_ld_active,ai_readiness_score,sample_catalog_count,avg_product_price_usd\n';
-  const rows = updated.map(r => `${r.date},${r.domain},${r.llms_txt_active},${r.json_ld_active},${r.ai_readiness_score},${r.sample_catalog_count},${r.avg_product_price_usd}`).join('\n');
+  const rows = updated
+    .map(r => `${r.date},${r.domain},${r.llms_txt_active},${r.json_ld_active},${r.ai_readiness_score},${r.sample_catalog_count},${r.avg_product_price_usd}`)
+    .join('\n');
   fs.writeFileSync(csvPath, headers + rows);
 }
 
