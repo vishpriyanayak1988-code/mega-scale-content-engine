@@ -1,0 +1,32 @@
+name: Daily Proprietary Data Harvester
+
+on:
+  schedule:
+    - cron: '0 6,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run Proprietary Data Harvester
+        run: node scripts/harvest-data.js
+
+      - name: Commit & Push Updated Data Vault
+        run: |
+          git config --local user.email "bot@mobiappsystems.com"
+          git config --local user.name "Mobiapp Data Vault Bot"
+          git add public/datasets/
+          git commit -m "Auto-update proprietary AI commerce dataset" || exit 0
+          git push
