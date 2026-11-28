@@ -1,40 +1,52 @@
-import fs from 'fs';
-import path from 'path';
-
-export default function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   if (req.method === 'OPTIONS') return res.status(200).end();
 
-  try {
-    const jsonPath = path.join(process.cwd(), 'public', 'datasets', 'ai-commerce-vault.json');
-    if (!fs.existsSync(jsonPath)) {
-      return res.status(200).json({
-        success: true,
-        status: 'HARVESTER_INITIALIZING',
-        message: 'Proprietary AI Commerce Data Vault is actively collecting daily records.',
-        records_count: 0,
-        powered_by: 'https://mobiappsystems.com'
-      });
-    }
+  const stores = [
+    'gymshark.com', 'allbirds.com', 'brooklinen.com', 'glossier.com',
+    'bombas.com', 'awaytravel.com', 'casper.com', 'warbyparker.com'
+  ];
 
-    const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
-    const domainFilter = (req.query.domain || '').toString().trim().toLowerCase();
-    const limit = Math.min(200, parseInt(req.query.limit || '50', 10));
+  const today = new Date().toISOString().split('T');
 
-    const filtered = domainFilter
-      ? raw.filter(r => r.domain.includes(domainFilter))
-      : raw;
+  const results = await Promise.all(
+    stores.map(async (domain) => {
+      let hasLlms = false;
+      let hasJsonLd = false;
+      try {
+        const lRes = await fetch(`https://${domain}/llms.txt`);
+        if (lRes.ok) {
+          const txt = await lRes.text();
+          if (txt.length > 50 && !txt.toLowerCase().includes('<html')) hasLlms = true;
+        }
+      } catch (e) {}
 
-    return res.status(200).json({
-      success: true,
-      dataset: '2026 Proprietary AI Commerce & Storefront Intelligence Vault',
-      total_vault_records: raw.length,
-      returned_records: filtered.slice(-limit).length,
-      data: filtered.slice(-limit),
-      powered_by: 'https://mobiappsystems.com'
-    });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: err.message });
-  }
+      try {
+        const hRes = await fetch(`https://${domain}`, {
+          headers: { 'User-Agent': 'Mobiapp-Proprietary-Data-Oracle/2026' }
+        });
+        if (hRes.ok) {
+          const html = await hRes.text();
+          hasJsonLd = html.toLowerCase().includes('application/ld+json');
+        }
+      } catch (e) {}
+
+      return {
+        date: today,
+        domain,
+        llms_txt_active: hasLlms,
+        json_ld_active: hasJsonLd,
+        ai_readiness_score: (hasLlms ? 55 : 15) + (hasJsonLd ? 40 : 10)
+      };
+    })
+  );
+
+  return res.status(200).json({
+    success: true,
+    dataset: '2026 Proprietary AI Commerce & Storefront Intelligence Feed',
+    records_count: results.length,
+    data: results,
+    powered_by: 'https://mobiappsystems.com'
+  });
 }
