@@ -74,3 +74,4 @@ Explore our full developer suite at **[mobiappsystems.com](https://mobiappsystem
 5. **B2B Corporate Email & Temp-Mail Blocker** (`/api/email-verify`)
 6. **Website SEO & Contact Extractor** (`/api/scrape`)
 7. **E-Commerce Profit & Break-Even ROAS Calculator** (`/api/profit`)
+https://github.com/user-attachments/assets/df4c6f5d-db91-47dc-92a6-9073d52116b5
