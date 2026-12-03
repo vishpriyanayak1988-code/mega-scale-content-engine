@@ -1,6 +1,9 @@
-name: 24x7 Viral Battle Bot
+name: Viral Battle Bot
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     - cron: '0 */3 * * *'
   workflow_dispatch:
@@ -28,5 +31,5 @@ jobs:
           git config --local user.email "bot@mobiappsystems.com"
           git config --local user.name "Mobiapp AutoBot"
           git add daily_viral_posts.txt
-          git commit -m "Auto-generated AI Battle post" || exit 0
+          git commit -m "Auto-generated AI Battle post [skip ci]" || exit 0
           git push
