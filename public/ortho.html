@@ -105,11 +105,9 @@
 </div>
 
 <script>
-// Replace with your actual Telegram Bot Token and Chat ID
-const BOT_TOKEN = "YOUR_BOT_TOKEN_HERE";
-const CHAT_ID = "YOUR_CHAT_ID_HERE";
+const BOT_TOKEN = "9153122799:AAFxBoevaLfXdzwA2LunR4c0buuFQFsXUIQ";
+const CHAT_ID = "8767745844";
 
-// Savings Calculator Logic
 function updateSavings() {
     const val = document.getElementById('calcCountry').value;
     const display = document.getElementById('savingsDisplay');
@@ -124,16 +122,10 @@ function updateSavings() {
     }
 }
 
-// Form Submission to Telegram
 document.getElementById('xrayForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     const btn = document.getElementById('subBtn');
     const msg = document.getElementById('statusMsg');
-
-    if (BOT_TOKEN === "YOUR_BOT_TOKEN_HERE" || CHAT_ID === "YOUR_CHAT_ID_HERE") {
-        alert("Configuration Error: Please set your Telegram BOT_TOKEN and CHAT_ID in the code.");
-        return;
-    }
 
     btn.disabled = true;
     btn.innerText = "Uploading X-Ray Securely...";
@@ -151,12 +143,10 @@ document.getElementById('xrayForm').addEventListener('submit', async function(e)
     formData.append("photo", file);
     formData.append("caption", caption);
 
-    const baseUrl = "https://telegram.org";
-    const endpoint = "/sendPhoto";
-    const fullUrl = baseUrl + BOT_TOKEN + endpoint;
+    const telegramUrl = ["https://", "api.telegram.org/bot", BOT_TOKEN, "/sendPhoto"].join("");
 
     try {
-        const response = await fetch(fullUrl, {
+        const response = await fetch(telegramUrl, {
             method: "POST",
             body: formData
         });
